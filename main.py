@@ -6,10 +6,19 @@ def extract_video_id(url):
     parsed = urlparse(url)
 
     if parsed.netloc == "youtu.be":
-        return parsed.path[1:]
+        video_id = parsed.path[1:]
+        if video_id:
+            return video_id
+        else:
+            return None
     else:
         query = parse_qs(parsed.query)
-        return query['v'][0]
+        
+
+        if "v" in query:
+            return query['v'][0]
+        else:
+            return None
 
 
 # https://youtu.be/68laOeExSXk?si=l4KGyQdyWTO9xIT
@@ -60,7 +69,12 @@ def get_transcript_text(video_id):
 url = input("YouTube URL: ")
 
 video_id = extract_video_id(url)
-combined_text = get_transcript_text(video_id)
+
+if video_id:
+    combined_text = get_transcript_text(video_id)
+else:
+    print("Error")
+    exit()
 
 print(combined_text)
 
