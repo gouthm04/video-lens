@@ -11,7 +11,8 @@ def extract_video_id(url):
             return video_id
         else:
             return None
-    else:
+        
+    elif parsed.netloc == "www.youtube.com" or parsed.netloc == "youtube.com":
         query = parse_qs(parsed.query)
         
 
@@ -19,6 +20,10 @@ def extract_video_id(url):
             return query['v'][0]
         else:
             return None
+        
+    else:
+        return None
+        
 
 
 # https://youtu.be/68laOeExSXk?si=l4KGyQdyWTO9xIT
