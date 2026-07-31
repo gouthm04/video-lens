@@ -17,21 +17,59 @@ def extract_video_id(url):
 
 url = input("YouTube URL: ")
 
+
+#for now 
+
+
+# https://youtu.be/68laOeExSXk?si=l4KGyQdyWTO9xIT
+# https://www.youtube.com/watch?v=dQw4w9WgXcQ
+# https://youtu.be/WlLKtdEXpqc?si=jrcZkBB577LAgVcq
+
 video_id = extract_video_id(url)
 
 print("Video ID:", video_id)
 
 
 
-# ytt_api = YouTubeTranscriptApi()
-# transcript = ytt_api.fetch(video_id)
-# print(transcript)
-# print(type(transcript))
+ytt_api = YouTubeTranscriptApi()
+transcript_list = ytt_api.list(video_id)
+
+fallback_language = None
+lan_code = None
+
+for transcript in transcript_list:
+    
+    if fallback_language is None:
+        fallback_language = transcript.language_code
+
+    if transcript.language_code == 'en' and not transcript.is_generated:
+        lan_code = transcript.language_code
+        break
+
+if lan_code is None:
+    lan_code = fallback_language
+    
+
+print("Selected language:", lan_code)
+transcript = ytt_api.fetch(video_id,languages=[lan_code])
+
+
+texts = []
+
+for snippet in transcript:
+
+    texts.append(snippet.text)
+
+
+combined_text = " ".join(texts)
 
 
 
-#url = "https://youtu.be/68laOeExSXk?si=l4KGyQdyWTO9xITr"
-#url = "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+    
+
+
+
+
 
 
 
