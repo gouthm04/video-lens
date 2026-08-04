@@ -33,6 +33,7 @@ def extract_video_id(url):
 
 
 
+
 def get_transcript_text(video_id):
     ytt_api = YouTubeTranscriptApi()
     transcript_list = ytt_api.list(video_id)
