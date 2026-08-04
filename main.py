@@ -72,17 +72,18 @@ def get_transcript_text(video_id):
 
 
 
-url = input("YouTube URL: ")
+if __name__ == "__main__":
+    url = input("YouTube URL: ")
 
-video_id = extract_video_id(url)
+    video_id = extract_video_id(url)
 
-if video_id:
-    combined_text = get_transcript_text(video_id)
-else:
-    print("Error")
-    exit()
+    if video_id:
+        combined_text = get_transcript_text(video_id)
+    else:
+        print("Error")
+        exit()
 
-print(combined_text)
+    print(combined_text)
 
 
 
