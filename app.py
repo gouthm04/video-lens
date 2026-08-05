@@ -7,7 +7,7 @@ app = Flask(__name__)
 
 @app.route("/")
 def home_page():
-    return render_template('index.html')
+    return render_template('index.html', name="Alice")
 
 
 @app.route("/about")
@@ -19,15 +19,15 @@ def about_us():
 def analyze():
     url = request.form.get('url','')
     video_id = extract_video_id(url)
-    print(video_id)
+    
     if not video_id:
         print("error")
         return "Invalid YouTube URL"
     
     combined_text = get_transcript_text(video_id)
 
-    print(combined_text)
-    return video_id
+    
+    return render_template("result.html", video_id = video_id , transcript = combined_text)
 
 if __name__ == "__main__":
     app.run()
