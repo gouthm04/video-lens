@@ -8,7 +8,9 @@
 <body>
     <h2>Transcript for the video with id : {{ video_id }}</h2>
 
-    <pre>{{ transcript }}</pre>
+    <div style="height: 400px; width: 60%; overflow: auto;">
+        <p>{{ transcript }}</p>
+    </div>
 
     <a href="/"><button type="submit">Analyze Another Video</button></a>
 
