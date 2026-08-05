@@ -9,10 +9,30 @@
     <h2>Transcript for the video with id : {{ video_id }}</h2>
 
     <div style="height: 400px; width: 60%; overflow: auto;">
-        <p>{{ transcript }}</p>
+        <p id="transcript">{{ transcript }}</p>
     </div>
+
+    <button id="copy-button">Copy Transcript</button>
 
     <a href="/"><button type="submit">Analyze Another Video</button></a>
 
+    <script>
+
+        const transcript = document.getElementById("transcript");
+        const copyBtn = document.getElementById("copy-button");
+
+        copyBtn.addEventListener("click", () => {
+            const textToCopy = transcript.textContent;
+
+            navigator.clipboard.writeText(textToCopy)
+            .then(() => {
+                alert("Succesfully Copied!!");
+            })
+            .catch((err) => {
+                alert("Unable to copy transcript. Please try again.")
+            })
+            
+        })
+    </script>
 </body>
 </html>
