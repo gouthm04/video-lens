@@ -1,5 +1,5 @@
 from flask import Flask, render_template, request
-from main import extract_video_id, get_transcript_text
+from main import extract_video_id, get_transcript
 
 app = Flask(__name__)
 
@@ -21,13 +21,14 @@ def analyze():
     video_id = extract_video_id(url)
     
     if not video_id:
-        print("error")
         return "Invalid YouTube URL"
     
-    combined_text = get_transcript_text(video_id)
+    transcript_result = get_transcript(video_id)
 
+    if transcript_result["error"]:
+        return transcript_result["error"]
     
-    return render_template("result.html", video_id = video_id , transcript = combined_text)
+    return render_template("result.html", video_id = video_id , transcript = transcript_result["transcript"])
 
 if __name__ == "__main__":
     app.run()

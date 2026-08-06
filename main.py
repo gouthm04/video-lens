@@ -37,7 +37,7 @@ def extract_video_id(url):
 
 
 
-def get_transcript_text(video_id):
+def get_transcript(video_id):
     try:
         ytt_api = YouTubeTranscriptApi()
         transcript_list = ytt_api.list(video_id)
@@ -58,23 +58,35 @@ def get_transcript_text(video_id):
             lan_code = fallback_language
             
 
-        print("Selected language:", lan_code)
         transcript = ytt_api.fetch(video_id,languages=[lan_code])
 
+        
 
-        texts = []
+        transcript_entries = []
 
         for snippet in transcript:
+            transcript_entries.append({
+                
+                "text": snippet.text,
+                "start": snippet.start,
+                "duration": snippet.duration
 
-            texts.append(snippet.text)
+            })
 
+        
+        result = {
+            "transcript": transcript_entries,
+            "error": None
+        }
 
-        combined_text = " ".join(texts)
-
-        return combined_text
+        return result
+    
     except TranscriptsDisabled:
-        combined_text = "This video doesn't have a transcript available."
-        return combined_text
+        result = {
+            "transcript": None,
+            "error": "This video doesn't have a transcript available."
+        }  
+        return result
 
 
 
@@ -86,12 +98,12 @@ if __name__ == "__main__":
     video_id = extract_video_id(url)
 
     if video_id:
-        combined_text = get_transcript_text(video_id)
+        transcript = get_transcript(video_id)
     else:
         print("Error")
         exit()
 
-    print(combined_text)
+    print(transcript)
 
 
 

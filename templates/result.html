@@ -9,9 +9,13 @@
     <h2>Transcript for the video with id : {{ video_id }}</h2>
 
     <div style="height: 400px; width: 60%; overflow: auto;">
-        <p id="transcript">{{ transcript }}</p>
+        <p id="transcript">
+            {% for entry in transcript %}
+                {{ entry.text }}
+            {% endfor %}
+        </p>
     </div>
-
+        <br>
     <button id="copy-button">Copy Transcript</button>
 
     <a href="/"><button type="submit">Analyze Another Video</button></a>
