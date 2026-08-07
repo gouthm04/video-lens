@@ -9,11 +9,12 @@
     <h2>Transcript for the video with id : {{ video_id }}</h2>
 
     <div style="height: 400px; width: 60%; overflow: auto;">
-        <p id="transcript">
+        <div id="transcript">
             {% for entry in transcript %}
-                {{ entry.text }}
+                
+              <p><span class = "timestamp">[{{entry.start | timestamp }}]</span>  {{ entry.text }}</p> 
             {% endfor %}
-        </p>
+        </div>
     </div>
         <br>
     <button id="copy-button">Copy Transcript</button>

@@ -3,7 +3,13 @@ from main import extract_video_id, get_transcript
 
 app = Flask(__name__)
 
+@app.template_filter("timestamp")
+def format_timestamp(seconds):
 
+    minutes = int(seconds // 60)
+    sec = int(seconds % 60)
+    
+    return f"{minutes:02}:{sec:02}"
 
 @app.route("/")
 def home_page():
