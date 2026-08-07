@@ -9,7 +9,13 @@
     <h2>Transcript for the video with id : {{ video_id }}</h2>
 
     <div style="height: 400px; width: 60%; overflow: auto;">
-        <div id="transcript">
+        
+        <label>
+            <input type="checkbox" id="showTimestamps" checked>
+            Show Timestamps
+        </label>
+
+            <div id="transcript">
             {% for entry in transcript %}
                 
               <p><span class = "timestamp">[{{entry.start | timestamp }}]</span>  {{ entry.text }}</p> 
@@ -38,6 +44,19 @@
             })
             
         })
+
+        const showTimestamps = document.getElementById("showTimestamps")
+        const timestampElements = document.querySelectorAll(".timestamp")
+
+        showTimestamps.addEventListener("change", () => {
+
+            const display = showTimestamps.checked ? "inline" : "none"
+
+            timestampElements.forEach((element) => {
+                element.style.display = display
+            })
+        })
+
     </script>
 </body>
 </html>
