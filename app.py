@@ -31,10 +31,38 @@ def analyze():
     
     transcript_result = get_transcript(video_id)
 
+    
+
     if transcript_result["error"]:
         return transcript_result["error"]
     
-    return render_template("result.html", video_id = video_id , transcript = transcript_result["transcript"])
+
+    metadata = transcript_result["metadata"]
+    metadata["entry_count"] = len(transcript_result["transcript"])
+
+    word_count = 0
+    char_count = 0
+
+    for entry in transcript_result["transcript"]:
+        char_count += len(entry["text"])
+        word_count += len(entry["text"].split())
+
+    
+
+    metadata["word_count"] = word_count
+    metadata["char_count"] = char_count
+
+    if transcript_result["transcript"]:
+        last_entry = transcript_result["transcript"][-1]
+
+        duration = last_entry["start"] + last_entry["duration"]
+        metadata["duration"] = duration
+    else:
+        metadata["duration"] = 0
+
+
+    
+    return render_template("result.html", video_id = video_id , transcript = transcript_result["transcript"], metadata = metadata)
 
 if __name__ == "__main__":
     app.run()

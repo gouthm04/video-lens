@@ -27,13 +27,35 @@
 
     <a href="/"><button type="submit">Analyze Another Video</button></a>
 
+    <button id="viewDetails">View Details</button>
+
+    <dialog id="modalDialog">
+
+            <h3>Transcript Details</h3>
+            <p>Entry count: {{ metadata["entry_count"] }}</p>
+            <p>Language : {{ metadata.language }}</p>
+            <p>Word count: {{ metadata.word_count }}</p>
+
+            {% if metadata.is_generated %}
+                <p>Transcript Type: Auto-generated</p>
+            {% else %}
+                <p>Transcript Type: Human-created</p>
+            {% endif %}
+            
+            <p>Characters: {{ metadata.char_count }}</p>
+            <p>Duration : {{ metadata.duration | timestamp}}</p>
+            
+            <button id="closeDetails">Close</button>
+
+    </dialog>
+
     <script>
 
         const transcript = document.getElementById("transcript");
         const copyBtn = document.getElementById("copy-button");
 
         copyBtn.addEventListener("click", () => {
-            const textToCopy = transcript.textContent;
+            const textToCopy = transcript.innerText;
 
             navigator.clipboard.writeText(textToCopy)
             .then(() => {
@@ -56,6 +78,18 @@
                 element.style.display = display
             })
         })
+
+        const viewDetails = document.getElementById("viewDetails")
+        const modalDialog = document.getElementById("modalDialog")
+        const closeDetails = document.getElementById("closeDetails")
+
+        viewDetails.addEventListener("click", () => {
+            modalDialog.showModal()
+        })
+        closeDetails.addEventListener("click", () => {
+            modalDialog.close()
+        })
+
 
     </script>
 </body>
